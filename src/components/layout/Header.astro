@@ -1,0 +1,357 @@
+---
+import { Image } from "astro:assets";
+import logo from "@assets/noir-caffè-logo.png";
+
+const pathname = Astro.url.pathname;
+// Normalize the path for comparison
+const currentPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+const isHome = currentPath === "/";
+const isMenu = currentPath.startsWith("/menu");
+---
+
+<header
+  id="main-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-400 ease-out"
+>
+  <div
+    class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between transition-all duration-400 ease-out relative"
+    id="header-inner"
+  >
+    {/* Logo Container */}
+    <a href="/" class="logo-container" id="header-logo">
+      <Image
+        src={logo}
+        alt="Noir Caffè Bistrot Logo"
+        class="h-full w-full object-cover rounded-full"
+      />
+    </a>
+
+    {/* Desktop Nav - Centered absolutely */}
+    <nav
+      class="hidden md:flex items-center gap-8 desktop-nav h-full absolute left-1/2 -translate-x-1/2"
+    >
+      <a href="/" class={isHome ? "active" : ""}>Home</a>
+      <a href="/menu" class={isMenu ? "active" : ""}>Menù</a>
+      <a href="/#location">Dove Siamo</a>
+    </nav>
+
+    {/* Right elements: CTA + Mobile Toggle */}
+    <div class="flex items-center gap-4">
+      <a
+        href="/menu"
+        class="btn-prenota hidden md:inline-block transition-all duration-400 ease-out"
+      >
+        Guarda il Menù
+      </a>
+
+      {/* Mobile Toggle Button */}
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex items-center justify-center p-2 text-[#C9A84C]"
+        aria-label="Menu"
+      >
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+{/* Mobile Drawer Overlay */}
+<div
+  id="mobile-drawer-overlay"
+  class="fixed inset-0 bg-[#0e0e0e]/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-400 ease-out"
+>
+</div>
+
+{/* Mobile Drawer */}
+<div
+  id="mobile-drawer"
+  class="fixed top-0 right-0 bottom-0 w-64 max-w-full bg-[#0e0e0e]/97 backdrop-blur-md z-[60] translate-x-full transition-transform duration-400 ease-out flex flex-col border-l border-[#C9A84C]/10"
+>
+  <div class="flex justify-end px-6 h-20 items-center">
+    <button id="mobile-close-btn" class="p-2" aria-label="Chiudi menu">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#C9A84C"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex flex-col px-8 pb-8 pt-4 mobile-nav">
+    <a href="/" class="py-4 border-b border-[#C9A84C]/20 border-t">Home</a>
+    <a href="/menu" class="py-4 border-b border-[#C9A84C]/20">Menù</a>
+    <a href="/#location" class="py-4 border-b border-[#C9A84C]/20">Dove Siamo</a
+    >
+
+    <a
+      href="/menu"
+      class="mt-8 text-center border-[1.5px] border-[#C9A84C] text-[#C9A84C] py-3 rounded uppercase text-sm tracking-widest font-bold font-sans transition-all duration-300 hover:bg-[#C9A84C] hover:text-[#1a1a1a] hidden"
+    >
+      Guarda il Menù
+    </a>
+  </nav>
+</div>
+
+<style>
+  /* Base Header (Top, Transparent) */
+  #main-header {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    overflow: visible; /* Important for floating logo */
+  }
+
+  #header-inner {
+    overflow: visible;
+  }
+
+  /* Logo Floating Container */
+  .logo-container {
+    width: 72px;
+    height: 72px;
+    margin-top: 16px; /* spinge il cerchio fuori dall'header */
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.5px rgba(201, 168, 76, 0.6),
+      /* anello oro interno */ 0 0 0 3px rgba(201, 168, 76, 0.15),
+      /* alone oro esterno diffuso */ 0 6px 24px rgba(0, 0, 0, 0.6); /* ombra di profondità */
+    transition:
+      transform 0.3s ease,
+      margin-top 0.4s ease-out,
+      width 0.4s ease-out,
+      height 0.4s ease-out,
+      box-shadow 0.4s ease-out;
+    display: block;
+    position: relative;
+    z-index: 10; /* Keep above header background */
+    background: #0e0e0e; /* To hide any header line behind it if logo has transparency, our logo is mostly dark */
+  }
+
+  .logo-container:hover {
+    transform: scale(1.06);
+  }
+
+  /* Nav Links Base Styling */
+  .desktop-nav {
+    height: 100%;
+  }
+
+  .desktop-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em; /* Increased from 0.08em */
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.4s ease;
+  }
+
+  .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: #c9a84c;
+    transition: width 0.3s ease;
+  }
+
+  .desktop-nav a:hover::after,
+  .desktop-nav a.active::after {
+    width: 100%;
+  }
+
+  .desktop-nav a.active {
+    color: #c9a84c;
+  }
+
+  /* Button CTA Base (Top, Outline) */
+  .btn-prenota {
+    border: 2px solid #c9a84c;
+    color: #c9a84c;
+    background: transparent;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .btn-prenota:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(201, 168, 76, 0.35);
+    background: #c9a84c;
+    color: #1a1a1a;
+  }
+
+  /* ------------------------------------- */
+  /* STATE 2: Scrolled (Sticky Glassmorphism) */
+  /* ------------------------------------- */
+  #main-header.scrolled {
+    background: rgba(18, 18, 18, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Logo allo scroll */
+  #main-header.scrolled .logo-container {
+    width: 52px;
+    height: 52px;
+    margin-top: 0; /* rientra nell'header */
+    box-shadow:
+      0 0 0 1px rgba(201, 168, 76, 0.4),
+      0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  /* When scrolled, inactive links become pure almost white */
+  #main-header.scrolled .desktop-nav a:not(.active) {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  #main-header.scrolled .btn-prenota {
+    background: #c9a84c;
+    color: #1a1a1a;
+  }
+
+  /* Optional: we can apply the same hover effect for the filled state */
+  #main-header.scrolled .btn-prenota:hover {
+    box-shadow: 0 4px 16px rgba(201, 168, 76, 0.5); /* slightly stronger shadow for dark text */
+  }
+
+  /* ------------------------------------- */
+  /* Mobile Drawer Styling */
+  /* ------------------------------------- */
+  .mobile-nav a {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav a:hover {
+    color: #c9a84c;
+  }
+
+  /* Classes applied via JS to open drawer */
+  #mobile-drawer.open {
+    transform: translateX(0);
+  }
+
+  #mobile-drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Responsive fixes */
+  @media (max-width: 768px) {
+    #header-inner {
+      height: 64px;
+    }
+
+    .logo-container {
+      width: 64px;
+      height: 64px;
+      margin-top: 10px; /* overflow ridotto su mobile */
+    }
+
+    #main-header.scrolled .logo-container {
+      width: 50px;
+      height: 50px;
+    }
+  }
+</style>
+
+<script>
+  let isNavInitialized = false;
+
+  function initNav() {
+    if (isNavInitialized) return;
+    isNavInitialized = true;
+
+    const header = document.getElementById("main-header");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const closeBtn = document.getElementById("mobile-close-btn");
+    const drawer = document.getElementById("mobile-drawer");
+    const overlay = document.getElementById("mobile-drawer-overlay");
+
+    // Scroll Logic
+    const handleScroll = () => {
+      if (window.scrollY > 70) {
+        header?.classList.add("scrolled");
+      } else {
+        header?.classList.remove("scrolled");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Initial check
+    handleScroll();
+
+    // Mobile Menu Logic
+    const openMenu = () => {
+      drawer?.classList.add("open");
+      overlay?.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeMenu = () => {
+      drawer?.classList.remove("open");
+      overlay?.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+
+    menuBtn?.addEventListener("click", openMenu);
+    closeBtn?.addEventListener("click", closeMenu);
+    overlay?.addEventListener("click", closeMenu);
+
+    // Close menu when clicking a link inside it
+    const mobileLinks = drawer?.querySelectorAll("a");
+    mobileLinks?.forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+
+  // Initialize on load and on Astro view transition if enabled
+  document.addEventListener("astro:page-load", initNav, { once: true });
+  // Fallback for missing view transitions
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    initNav();
+  } else {
+    document.addEventListener("DOMContentLoaded", initNav);
+  }
+</script>

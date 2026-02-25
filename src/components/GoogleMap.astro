@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+  class?: string;
+  height?: string;
+}
+
+const {
+  src,
+  title = "Mappa di Noir Caffè Bistrot, Viale Carlo Berti Pichat 32/d, Bologna",
+  class: className = "",
+  height = "300",
+} = Astro.props;
+---
+
+<iframe
+  src={src}
+  title={title}
+  width="100%"
+  height={height}
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  style="border: 0;"
+  class={className}></iframe>

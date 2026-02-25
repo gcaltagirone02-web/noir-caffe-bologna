@@ -1,0 +1,20 @@
+# Build output
+dist/
+
+# Astro cache
+.astro/
+
+# Dipendenze
+node_modules/
+
+# Cartelle non pertinenti al sito
+.agent/
+.gemini/
+.planning/
+brand_assets/
+design-system/
+
+# File extra
+brand_guidelines.md
+lighthouse-report.html
+lighthouse-report.json

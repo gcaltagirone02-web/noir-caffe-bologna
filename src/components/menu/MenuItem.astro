@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  price?: string;
+  tags?: string[];
+}
+
+const { title, description, price, tags = [] } = Astro.props;
+---
+
+<div
+  class="group p-6 rounded-2xl bg-white border border-brand-primary/5 hover:border-brand-primary/20 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+>
+  <div class="flex justify-between items-start gap-4 mb-2">
+    <h3
+      class="text-brand-text font-heading text-lg group-hover:text-brand-primary transition-colors"
+    >
+      {title}
+    </h3>
+    {
+      price && (
+        <span class="text-brand-primary font-heading font-black">{price}</span>
+      )
+    }
+  </div>
+
+  {
+    description && (
+      <p class="text-brand-text/60 text-sm leading-relaxed mb-4 font-body">
+        {description}
+      </p>
+    )
+  }
+
+  {
+    tags.length > 0 && (
+      <div class="flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-md bg-brand-bg text-brand-primary/70 border border-brand-primary/10 font-bold font-body">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )
+  }
+</div>

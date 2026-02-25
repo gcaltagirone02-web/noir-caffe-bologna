@@ -1,0 +1,139 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/layout/Header.astro";
+import MenuCategory from "@components/menu/MenuCategory.astro";
+import MenuItem from "@components/menu/MenuItem.astro";
+
+// Placeholder data based on guidelines
+const breakfast = [
+  {
+    title: "Cornetto Classico",
+    description: "Soffice burro, lievitato 24h",
+    price: "€1.50",
+    tags: ["Classico"],
+  },
+  {
+    title: "Saccottino al Cioccolato",
+    description: "Cuore di fondente belga",
+    price: "€1.80",
+    tags: ["Premium"],
+  },
+  {
+    title: "Cappuccino Noir",
+    description: "Miscela arabica e schiuma densa",
+    price: "€1.60",
+    tags: ["Vibrante"],
+  },
+];
+
+const lunch = [
+  {
+    title: "Insalata Noir",
+    description:
+      "Misticanza, pomodorini datterini, scaglie di Parmigiano e glassa di balsamico",
+    price: "€8.50",
+    tags: ["Leggero", "Veg"],
+  },
+  {
+    title: "Panino Noir",
+    description: "Crudo di Parma, stracciatella e tartufo",
+    price: "€7.00",
+    tags: ["Pop-Chic"],
+  },
+  {
+    title: "Lasagna alla Bolognese",
+    description: "Ricetta tradizionale al ragù",
+    price: "€10.00",
+    tags: ["Tradizione"],
+  },
+];
+
+const aperitif = [
+  {
+    title: "Spritz Noir",
+    description: "Select, prosecco, soda e pepe rosa",
+    price: "€6.00",
+    tags: ["Speciale"],
+  },
+  {
+    title: "Calice Sangiovese",
+    description: "Vino rosso locale delle colline romagnole",
+    price: "€5.00",
+    tags: ["Locale"],
+  },
+  {
+    title: "Tagliere di Salumi",
+    description: "Selezione di affettati emiliani e formaggi",
+    price: "€12.00",
+    tags: ["Sharing"],
+  },
+];
+---
+
+<Layout title="Il nostro Menù">
+  <Header />
+
+  <main class="pt-32 pb-24 min-h-screen bg-brand-bg px-6">
+    <div class="max-w-7xl mx-auto space-y-16">
+      <!-- Page Heading -->
+      <div class="text-center space-y-4">
+        <h1 class="text-4xl md:text-6xl font-heading text-brand-text">
+          IL NOSTRO <span class="text-brand-primary italic">MENÙ</span>
+        </h1>
+        <p class="text-brand-text/70 max-w-xl mx-auto font-body">
+          Una selezione curata tra tradizione bolognese e passione artigianale.
+          Dalla colazione energica all'aperitivo serale.
+        </p>
+      </div>
+
+      <!-- Quick Navigation -->
+      <div
+        class="sticky top-20 z-30 bg-brand-bg/90 backdrop-blur-md py-4 -mx-6 px-6 border-b border-brand-primary/10 overflow-x-auto"
+      >
+        <div class="flex gap-4 justify-center min-w-max mx-auto">
+          <a
+            href="#colazione"
+            class="px-4 py-2 rounded-lg border border-brand-primary/20 text-xs font-bold uppercase tracking-widest text-brand-primary hover:bg-brand-primary hover:text-white transition-all font-body"
+            >Colazione</a
+          >
+          <a
+            href="#pranzo"
+            class="px-4 py-2 rounded-lg border border-brand-primary/20 text-xs font-bold uppercase tracking-widest text-brand-primary hover:bg-brand-primary hover:text-white transition-all font-body"
+            >Pranzo</a
+          >
+          <a
+            href="#aperitivo"
+            class="px-4 py-2 rounded-lg border border-brand-primary/20 text-xs font-bold uppercase tracking-widest text-brand-primary hover:bg-brand-primary hover:text-white transition-all font-body"
+            >Aperitivo</a
+          >
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="space-y-4">
+        <MenuCategory title="La Colazione" id="colazione">
+          {breakfast.map((item) => <MenuItem {...item} />)}
+        </MenuCategory>
+
+        <MenuCategory title="Il Pranzo" id="pranzo">
+          {lunch.map((item) => <MenuItem {...item} />)}
+        </MenuCategory>
+
+        <MenuCategory title="Aperitivo & Drink" id="aperitivo">
+          {aperitif.map((item) => <MenuItem {...item} />)}
+        </MenuCategory>
+      </div>
+
+      <!-- Note -->
+      <div class="pt-16 text-center">
+        <p
+          class="text-brand-text/40 text-sm max-w-2xl mx-auto italic font-body"
+        >
+          * Alcuni ingredienti potrebbero variare in base alla stagionalità e
+          disponibilità del mercato. Per allergie e intolleranze, chiedi pure al
+          nostro staff.
+        </p>
+      </div>
+    </div>
+  </main>
+</Layout>
