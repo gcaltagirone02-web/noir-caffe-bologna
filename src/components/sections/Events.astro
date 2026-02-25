@@ -1,5 +1,9 @@
 ---
-
+const phone = "393349269841";
+const message = encodeURIComponent(
+  "Ciao Noir Caffè! 🎓 Vorrei organizzare una festa di laurea.\n\n- Data prevista: \n- Numero di ospiti circa: \n- Tipo di servizio (pranzo / aperitivo / rinfresco): \n\nIn attesa di info, grazie!",
+);
+const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
 ---
 
 <section id="events" class="py-24 bg-white/50 overflow-hidden">
@@ -96,7 +100,9 @@
 
           <div class="pt-6">
             <a
-              href="https://wa.me/39XXXXXXXXXX?text=Ciao%20Noir!%20Vorrei%20informazioni%20e%20un%20preventivo%20per%20la%20mia%20festa%20di%20laurea."
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               class="btn btn-primary text-lg px-8 py-4 w-full sm:w-auto"
             >
               Richiedi un preventivo

@@ -2,11 +2,13 @@
 interface Props {
   phoneNumber?: string;
   defaultMessage?: string;
+  tooltipText?: string;
 }
 
 const {
-  phoneNumber = "39XXXXXXXXXX",
-  defaultMessage = "Ciao Noir Caffè! Vorrei avere alcune informazioni.",
+  phoneNumber = "393349269841",
+  defaultMessage = "Ciao Noir Caffè! 👋 Vorrei prenotare un tavolo.\n\n- Data: \n- Ora: \n- Numero di persone: \n\nGrazie!",
+  tooltipText = "Prenota su WhatsApp",
 } = Astro.props;
 
 const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
@@ -28,11 +30,7 @@ const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMes
   <span
     class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-noir-800 border border-gold/20 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl"
   >
-    {
-      defaultMessage === "Ciao Noir Caffè! Vorrei avere alcune informazioni."
-        ? "Chiedi su WhatsApp"
-        : defaultMessage
-    }
+    {tooltipText}
   </span>
 </a>
 
